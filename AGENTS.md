@@ -4767,8 +4767,13 @@ version `0.0.RUN`, and leaves the archives as workflow artifacts.
 - **`jlink`** builds a runtime of only the modules `jdeps` finds in the jar
   (today `java.base`, `java.desktop`, `java.sql`) — about 40 MB packed.
 - **`jpackage --type app-image`**: a launcher beside the jar and the runtime.
-  **App images, not installers** (`.msi`, `.dmg`, `.deb`): nothing to install
-  or uninstall, no WiX on Windows, and a folder is what Steam takes (§28.5).
+  The app image stays the base build, because a folder is what Steam takes
+  (§28.5). **Installers are allowed** (`.msi`, `.deb`) as extra downloads
+  wrapped around it, never in place of the archives. Neither this script nor
+  the release workflow builds one yet. Every Wulf Quest `.msi` uses the
+  UpgradeCode `6199d92b-7cf2-4b3a-9f30-97368d5d80b2`, so that a new version
+  upgrades the old one instead of installing beside it. An installer is
+  unsigned like everything else (§28.4).
 - The app reads its data from inside the jar (§20.1) and saves to the user
   data dir (§21.1), so it runs from wherever it is unpacked.
 
@@ -4804,7 +4809,8 @@ so:
   launch command; `tools/package.sh`'s `target/package/app/` is that folder.
   Steam adds an upload step (`steamcmd`, a ContentBuilder script), not a new
   build.
-- **No installers.** Steam installs and updates by itself.
+- **No installers in the depot.** Steam installs and updates by itself, so it
+  gets the app image; installers (§28.2) are for the GitHub downloads only.
 - **Self-contained, location-free.** Data in the jar, saves in the user data
   dir, never a path relative to the install. Steam Cloud can then sync the
   player DB (§21) by pointing at that directory, with no code change.
