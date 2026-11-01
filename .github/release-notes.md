@@ -25,6 +25,14 @@ keep their colour and their detail. It is off by default, goes well with
 scanlines, and stays out of 8-BIT MODE: that switch is the original game's
 look, and glow is the television's.
 
+**A Windows installer.** If you would rather install than unzip, 0.7.2 also
+comes as
+[`WulfQuest-0.7.2-windows-x64.msi`](https://github.com/boaglio/wulfquest/releases/download/v0.7.2/WulfQuest-0.7.2-windows-x64.msi).
+It puts the game in `Program Files`, for everyone on the PC, and adds it to the
+Start Menu. Windows asks for permission first, and it is not signed yet either,
+so it warns about it just as it does for the zip. Your saves live elsewhere, so
+uninstalling leaves them where they are.
+
 ## In 0.7.1
 
 **Size the window, or fill the screen.** The options page has `SCALE`, from
