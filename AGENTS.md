@@ -285,7 +285,9 @@ wulfquest/
   .gitignore                    target/, attic/, *.log, save/
   .github/
     workflows/release.yml       a v* tag builds and publishes the downloads, §28
+    workflows/pages.yml         publishes site/ to GitHub Pages, §28.6
     release-notes.md            the release page's download table and first-run help, §28
+  site/                         the project's web page, for players, §28.6
   tools/
     art/scenery_forge.py        generates the 41 scenery sprites, §10.5 (dev-time only)
     art/character_forge.py      generates Ranger Vale's frames, §10.5 (dev-time only)
@@ -4830,3 +4832,15 @@ What Steam will add, when it comes:
   this repository (§2.4) and follow §2.1 like everything else: our art, our
   name, no original trade dress.
 
+### 28.6 The web page
+
+<https://boaglio.github.io/wulfquest/> shows the game and offers the
+downloads. It is `site/` (plain HTML and CSS, for players, like `README.md`),
+published by `.github/workflows/pages.yml` on a push to `main` that touches it.
+
+- **Its screenshots are not in the repository** (§2.4). The workflow fetches
+  them from the releases they are attached to; its list says which.
+- **Its downloads follow the newest release** by a small script that asks
+  GitHub's API. The links written in the HTML are the fallback, so move them
+  to the new version now and then.
+- It carries the §2.5 text verbatim.

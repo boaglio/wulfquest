@@ -1,0 +1,56 @@
+# AGENTS.md §28.6 — the project's page (site/) on GitHub Pages:
+# https://boaglio.github.io/wulfquest/
+#
+# No image is ever committed (§2.4), so the screenshots are fetched here from
+# the releases they are attached to. To change one, upload it to a release and
+# change its line below. Enable Pages once in the repository's
+# Settings > Pages: Source "GitHub Actions".
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: the page and its screenshots
+        run: |
+          cp -r site _site
+          mkdir -p _site/screenshots
+          while read -r tag name; do
+            curl -fsSL --retry 3 -o "_site/screenshots/$name.png" \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/screenshot-$name.png"
+          done <<'SHOTS'
+          v0.7.0 title
+          v0.7.0 lake
+          v0.7.0 jungle
+          v0.7.0 beast
+          v0.7.0 8bit
+          v0.7.2 options
+          v0.7.2 map
+          SHOTS
+          for shot in $(grep -o 'src="screenshots/[^"]*"' site/index.html | cut -d'"' -f2); do
+            [[ -s "_site/$shot" ]] || { echo "::error::$shot is on the page but not fetched"; exit 1; }
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

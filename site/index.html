@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wulf Quest</title>
+<meta name="description" content="Wulf Quest, a flip-screen jungle adventure for Windows, Linux and the Mac. 256 rooms, four pieces of a broken amulet, and the Wulf. Free to download and play.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wulf Quest">
+<meta property="og:description" content="A flip-screen jungle adventure: 256 rooms, four pieces of a broken amulet, and the Wulf. Free to download and play.">
+<meta property="og:url" content="https://boaglio.github.io/wulfquest/">
+<meta property="og:image" content="https://boaglio.github.io/wulfquest/screenshots/title.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Wulf Quest</h1>
+  <p class="lead">You are Ranger Vale, alone in a 256-room jungle, looking for
+  the four pieces of a broken amulet. Large animals guard them. Smaller things
+  want to kill you on the way. And somewhere out there is the Wulf, which
+  cannot be killed and does not lose interest.</p>
+  <p class="buttons">
+    <a class="button big" href="#download">Download and play</a>
+    <a class="button big second" href="#screens">See the jungle</a>
+  </p>
+  <p class="small">Free, for Windows, Linux and the Mac.</p>
+  <img class="hero" src="screenshots/title.png" width="960" height="768" alt="The title screen: WULF over QUEST, with START, OPTIONS and EXIT">
+</header>
+
+<main>
+<section id="download">
+  <h2>Download <span id="version">0.7.2</span></h2>
+  <table class="downloads">
+    <tr><th>Windows</th>
+      <td><a class="button" data-asset="-windows-x64.zip" href="https://github.com/boaglio/wulfquest/releases/download/v0.7.2/WulfQuest-0.7.2-windows-x64.zip">Windows zip</a></td>
+      <td>Unzip, open the <code>WulfQuest</code> folder, run <code>WulfQuest.exe</code>.<span data-optional>
+        Or use the <a data-asset="-windows-x64.msi" href="https://github.com/boaglio/wulfquest/releases/download/v0.7.2/WulfQuest-0.7.2-windows-x64.msi">installer</a>.</span></td></tr>
+    <tr><th>Linux</th>
+      <td><a class="button" data-asset="-linux-x64.tar.gz" href="https://github.com/boaglio/wulfquest/releases/download/v0.7.2/WulfQuest-0.7.2-linux-x64.tar.gz">Linux tar.gz</a></td>
+      <td>Unpack it with <code>tar xzf</code>, run <code>WulfQuest/bin/WulfQuest</code>.</td></tr>
+    <tr><th>Mac</th>
+      <td><a class="button" data-asset=".jar" href="https://github.com/boaglio/wulfquest/releases/download/v0.7.2/wulfquest-0.7.2.jar">Java jar</a></td>
+      <td>Needs Java 21 or later (from <a href="https://adoptium.net/">adoptium.net</a>, say):
+        <code>java -jar</code> and the file's name. It runs anywhere else with Java, too.</td></tr>
+  </table>
+  <p>The Windows and Linux downloads, for 64-bit Intel and AMD PCs, bring their
+  own Java: there is nothing else to install.</p>
+  <p class="note">The builds are not signed yet, so Windows warns on the first
+  launch: click <b>More info</b>, then <b>Run anyway</b>.</p>
+  <p class="small">What's new, and every earlier version, is on the
+  <a href="https://github.com/boaglio/wulfquest/releases">releases page</a>.</p>
+</section>
+
+<section id="screens">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><a href="screenshots/lake.png"><img src="screenshots/lake.png" width="960" height="768" loading="lazy" alt="Ranger Vale by a jungle lake, a tribesman watching, an orchid's spell running out on the bar below"></a><figcaption>By the lake, under an orchid's spell</figcaption></figure>
+    <figure><a href="screenshots/jungle.png"><img src="screenshots/jungle.png" width="960" height="768" loading="lazy" alt="A rhino on the left of a blue pool, Ranger Vale on the right by a tall tree"></a><figcaption>A rhino by the pool</figcaption></figure>
+    <figure><a href="screenshots/beast.png"><img src="screenshots/beast.png" width="960" height="768" loading="lazy" alt="A jungle room with two spiders, a magenta orchid in bloom and Ranger Vale on the right"></a><figcaption>Spiders and an orchid</figcaption></figure>
+    <figure><a href="screenshots/map.png"><img src="screenshots/map.png" width="960" height="768" loading="lazy" alt="The map: the rooms walked in green and the rest in blue, a quarter of the amulet shining, one already taken, and the stone arch"></a><figcaption>The map, and a quarter of the amulet</figcaption></figure>
+    <figure><a href="screenshots/8bit.png"><img src="screenshots/8bit.png" width="960" height="768" loading="lazy" alt="A room of mountains and a lake in 8-BIT MODE: colour clash, one-colour sprites and scanlines"></a><figcaption>8-BIT MODE: colour clash and scanlines</figcaption></figure>
+    <figure><a href="screenshots/options.png"><img src="screenshots/options.png" width="960" height="768" loading="lazy" alt="The options page drawn with GLOW on: difficulty, keys, sound, volume, scale, full screen, glow and the 8-bit switches"></a><figcaption>The options, with GLOW on</figcaption></figure>
+  </div>
+  <p class="small">Each one is drawn by the game itself.</p>
+</section>
+
+<section id="game">
+  <h2>What awaits you</h2>
+  <ul>
+    <li><b>The amulet.</b> Four quarters in four guarded rooms, in one of eight
+      sets of places, so the map you learned last game is only half the answer.
+      Find them all and get out through the stone arch.</li>
+    <li><b>The Wulf.</b> It prowls the bottom row of the jungle. A sabre held
+      towards it as it comes makes it sit, for a while.</li>
+    <li><b>The orchids.</b> They make you untouchable while they last, at a
+      price: slow, fast, reversed or knocked flat. The white one cures you.</li>
+    <li><b>A map and saves.</b> Three save slots, saved for you every minute,
+      and a map of everywhere you have been.</li>
+    <li><b>Easy and Hard.</b> Hard plays as it did in 1984. Easy has nine
+      lives, fewer creatures and a Wulf you can always outrun.</li>
+    <li><b>New Game+.</b> Win, and Mr Jones has another job for you.</li>
+  </ul>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <table>
+    <tr><th>Walk</th><td>arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+    <tr><th>Swing the sabre</th><td><kbd>Space</kbd> or <kbd>Z</kbd></td></tr>
+    <tr><th>Map</th><td><kbd>M</kbd></td></tr>
+    <tr><th>Pause, save, load</th><td><kbd>P</kbd></td></tr>
+    <tr><th>Full screen</th><td><kbd>F11</kbd></td></tr>
+    <tr><th>Back a step</th><td><kbd>Esc</kbd></td></tr>
+  </table>
+  <p class="small">The period keys (<kbd>Q</kbd> <kbd>A</kbd> <kbd>O</kbd>
+  <kbd>P</kbd> to walk, <kbd>M</kbd> to swing) are on the options page, and a
+  gamepad works too.</p>
+</section>
+
+<section id="why">
+  <h2>Why this game</h2>
+  <p>I had an MSX, and my cousin had a ZX Spectrum (a TK90). When he came
+  over, we played Konami's Soccer on my MSX; when I visited him, we played
+  Sabre Wulf on his Spectrum. Sabre Wulf was very challenging, too hard for
+  me: I always wished I could save my game, and that I had a map. So, with
+  Claude's help, I made Wulf Quest, this alternate version, with saves and a
+  map, for the PC and for the
+  <a href="https://boaglio.github.io/wulfquest-msx/">MSX2</a>. I hope you
+  enjoy it!</p>
+  <p class="small">Sabre Wulf and Soccer are their owners' trademarks; Wulf
+  Quest is not affiliated with them (see About below).</p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Have an MSX2, or want to play in your browser? Try
+  <a href="https://boaglio.github.io/wulfquest-msx/">Wulf Quest for MSX2</a>.
+  The source of this version, and how to build it, is on
+  <a href="https://github.com/boaglio/wulfquest">GitHub</a>, where you can also
+  <a href="https://github.com/boaglio/wulfquest/issues">report a problem</a>.</p>
+  <h3>Credits and attribution</h3>
+  <p>Wulf Quest is an independent, clean-room homage to the flip-screen jungle
+  maze genre of the early 1980s. All artwork, audio, and code are original.
+  Room layout geometry was reconstructed from publicly documented map data.
+  No assets from any commercial game are included. Not affiliated with,
+  endorsed by, or derived from the code of any prior work.</p>
+  <h3>Licence</h3>
+  <p>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU
+  General Public License</a>, version 3 or (at your option) any later version.</p>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/boaglio/wulfquest">github.com/boaglio/wulfquest</a></p>
+</footer>
+
+<script>
+// Point the downloads at the newest release. Without this (no script, GitHub
+// not answering) they stay on the version written above. The list is asked for,
+// not /releases/latest, which leaves out pre-releases (every 0.x is one).
+(function () {
+  if (!window.fetch) return;
+  fetch("https://api.github.com/repos/boaglio/wulfquest/releases?per_page=5")
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (releases) {
+      function asset(release, suffix) {
+        return release.assets.find(function (a) { return a.name.endsWith(suffix); });
+      }
+      var needed = ["-windows-x64.zip", "-linux-x64.tar.gz", ".jar"];
+      var newest = releases.find(function (r) {
+        return !r.draft && needed.every(function (s) { return asset(r, s); });
+      });
+      if (!newest) return;
+      document.getElementById("version").textContent = newest.tag_name.replace(/^v/, "");
+      document.querySelectorAll("[data-asset]").forEach(function (link) {
+        var a = asset(newest, link.dataset.asset);
+        if (a) link.href = a.browser_download_url;
+        else link.closest("[data-optional]").hidden = true;   // the installer
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

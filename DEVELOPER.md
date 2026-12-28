@@ -238,7 +238,9 @@ tools/
   art/, audio/          the Python forges that write the sprites, the font and the music
 .github/
   workflows/release.yml a v* tag builds and publishes the downloads
+  workflows/pages.yml   publishes site/ to GitHub Pages
   release-notes.md      the release page's text
+site/                   the web page, https://boaglio.github.io/wulfquest/
 ```
 
 ## Releasing
@@ -255,7 +257,10 @@ workflow by hand builds the same files as workflow artifacts, with no release.
   top, the earlier ones below it.
 - **Screenshots** are drawn by the game's own painters from a fixed seed and
   attached to the release (`gh release upload vX.Y.Z screenshot-….png`), never
-  committed. The README and the release notes link to them there.
+  committed. The README and the release notes link to them there, and
+  `.github/workflows/pages.yml` copies them from there onto the web page.
+- **The web page** is `site/`, published when a push to `main` changes it. Its
+  download links find the newest release by themselves (AGENTS.md §28.6).
 - The builds are not signed yet; there is no macOS app until they are
   (AGENTS.md §28.4).
 
